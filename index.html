@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkyTrail | Satellite Trail Cameras</title>
+  <meta name="description" content="SkyTrail trail cameras send photos over satellite from anywhere, then turn them into wildlife analytics: species, activity times and trends." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#" class="logo">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="3.2" fill="currentColor"/><path d="M4 12a8 8 0 0 1 8-8M20 12a8 8 0 0 1-8 8" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+        </span>
+        SkyTrail
+      </a>
+      <nav class="nav-links">
+        <a href="#how">How it works</a>
+        <a href="#features">Features</a>
+        <a href="#about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Satellite-connected trail cameras</p>
+          <h1>See your land from anywhere. <span>No cell signal required.</span></h1>
+          <p class="lede">
+            SkyTrail cameras send every photo straight to the cloud over satellite, so they work
+            deep in the backcountry where cellular and Wi-Fi cameras go dark. Then our analytics
+            tell you <strong>what</strong> walked by, <strong>when</strong>, and <strong>how often</strong>.
+          </p>
+          <div class="hero-actions">
+            <a href="#features" class="btn btn-primary">Explore features</a>
+            <a href="#how" class="btn btn-ghost">How it works</a>
+          </div>
+          <p class="byline">A project by <strong class="creator-name">Isabella Fiscus</strong></p>
+        </div>
+
+        <!-- Mock dashboard -->
+        <div class="mock" aria-label="Example SkyTrail dashboard">
+          <div class="mock-bar">
+            <span></span><span></span><span></span>
+            <p>Dashboard · North Ridge</p>
+          </div>
+          <div class="mock-body">
+            <div class="mock-photo">
+              <div class="photo-tag">🦌 White-tailed deer · 96%</div>
+              <div class="photo-meta">CAM 03 · 5:42 AM · 28°F</div>
+            </div>
+            <div class="mock-stats">
+              <div class="stat"><p class="stat-num">1,284</p><p class="stat-label">photos this month</p></div>
+              <div class="stat"><p class="stat-num">7</p><p class="stat-label">species detected</p></div>
+            </div>
+            <div class="mock-chart">
+              <p class="chart-title">Deer activity by hour</p>
+              <div class="bars">
+                <i style="--h:35%"></i><i style="--h:70%"></i><i style="--h:95%"></i><i style="--h:60%"></i>
+                <i style="--h:20%"></i><i style="--h:12%"></i><i style="--h:15%"></i><i style="--h:25%"></i>
+                <i style="--h:45%"></i><i style="--h:80%"></i><i style="--h:100%"></i><i style="--h:55%"></i>
+              </div>
+              <div class="bar-axis"><span>4 AM</span><span>Noon</span><span>8 PM</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROBLEM -->
+    <section class="problem">
+      <div class="container narrow">
+        <h2>Cellular trail cams stop where the good hunting starts.</h2>
+        <p>
+          The most remote ground has the best wildlife and the worst coverage. Cellular cameras miss
+          uploads or never connect, and SD-card cameras mean long hikes just to find out nothing
+          walked by. SkyTrail links each camera to a low-earth-orbit satellite network, so photos
+          arrive from places no cell tower reaches.
+        </p>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="how" class="section">
+      <div class="container">
+        <p class="eyebrow center">How it works</p>
+        <h2 class="center">From the woods to your screen in three steps</h2>
+        <div class="steps">
+          <article class="step">
+            <span class="step-num">1</span>
+            <h3>Mount the camera</h3>
+            <p>Strap a SkyTrail camera to a tree. No SIM card, no Wi-Fi, no carrier plan. It finds the sky on its own.</p>
+          </article>
+          <article class="step">
+            <span class="step-num">2</span>
+            <h3>Photos go up by satellite</h3>
+            <p>Motion triggers a photo, which is compressed and sent through the satellite network to SkyTrail's cloud.</p>
+          </article>
+          <article class="step">
+            <span class="step-num">3</span>
+            <h3>Analytics do the sorting</h3>
+            <p>Every image is tagged by species, time, temperature and moon phase, then added to your dashboard.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features" class="section alt">
+      <div class="container">
+        <p class="eyebrow center">Features</p>
+        <h2 class="center">More than photos: answers</h2>
+        <div class="features">
+          <article class="feature">
+            <div class="icon">🛰️</div>
+            <h3>Satellite uploads</h3>
+            <p>Works anywhere with a view of the sky, from mountain ridges to swamp bottoms.</p>
+          </article>
+          <article class="feature">
+            <div class="icon">🦌</div>
+            <h3>Species recognition</h3>
+            <p>Automatic identification of deer, turkey, elk, bear, hogs, predators and more. Skip the empty frames.</p>
+          </article>
+          <article class="feature">
+            <div class="icon">🕒</div>
+            <h3>Activity patterns</h3>
+            <p>See when animals move by hour, day and season so you know the best time to be in the stand.</p>
+          </article>
+          <article class="feature">
+            <div class="icon">🗺️</div>
+            <h3>Multi-camera map</h3>
+            <p>Compare traffic across every camera on your property and spot travel corridors.</p>
+          </article>
+          <article class="feature">
+            <div class="icon">🧩</div>
+            <h3>A dashboard that fits you</h3>
+            <p>Hunter, researcher or landowner: pick the widgets, species and charts you care about and hide the rest.</p>
+          </article>
+          <article class="feature">
+            <div class="icon">🔔</div>
+            <h3>Smart alerts</h3>
+            <p>Get notified only when it matters, like a mature buck in daylight or a trespasser on camera.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHO IT'S FOR -->
+    <section class="section">
+      <div class="container">
+        <h2 class="center">Built for people who spend time off the grid</h2>
+        <div class="audience">
+          <div><h3>Hunters</h3><p>Pattern game before the season without disturbing the area.</p></div>
+          <div><h3>Wildlife researchers</h3><p>Collect species and activity data from remote study sites.</p></div>
+          <div><h3>Landowners &amp; ranchers</h3><p>Keep an eye on gates, livestock and property lines from home.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT / CREATOR -->
+    <section id="about" class="section about">
+      <div class="container narrow center">
+        <p class="eyebrow center">About the project</p>
+        <h2>Created by <span class="creator-name">Isabella Fiscus</span></h2>
+        <p>
+          SkyTrail is a fully online software-as-a-service concept: satellite-connected trail cameras
+          paired with a cloud platform that analyzes every image and lets each user customize
+          their own dashboard.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p><strong>SkyTrail</strong> · Satellite trail cameras &amp; wildlife analytics</p>
+      <p>&copy; 2026 <span class="creator-name">Isabella Fiscus</span></p>
+    </div>
+  </footer>
+
+</body>
+</html>
