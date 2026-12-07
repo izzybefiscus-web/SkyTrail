@@ -1,0 +1,8 @@
+{
+  "dependencies": {
+    "@neon/config": "^1.14.18",
+    "@neon/env": "^2.1.21",
+    "@vercel/functions": "^3.12.2",
+    "pg": "^8.23.1"
+  }
+}
