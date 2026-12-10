@@ -54,6 +54,7 @@ async function init() {
   else if (co === "cancelled") banner("Checkout cancelled. You have not been charged.", "warn");
   else if (co === "pending") banner("We could not confirm the payment yet. Refresh in a minute.", "warn");
   else if (co === "error") banner("Something went wrong with checkout.", "err");
+  else if (user.planExpiresAt) banner(`Your Trail Pass gives you every Plus feature until <strong>${new Date(user.planExpiresAt).toLocaleDateString([], { month: "long", day: "numeric" })}</strong>.`);
   else if (user.plan === "free") banner(`You're on the free trial: ${user.usage.photos} of ${user.photoLimit} photos used. <a href="#" onclick="openUpgrade();return false" style="font-weight:700;text-decoration:underline">Upgrade</a> for unlimited analysis.`, "warn");
   if (params.get("upgrade") && user.plan === "free") openUpgrade();
   if (co || params.get("upgrade")) history.replaceState(null, "", "/app.html");
@@ -66,7 +67,7 @@ function renderHeader() {
   const pill = $("planPill");
   pill.textContent = user.planName;
   pill.className = "plan-pill " + user.plan;
-  $("upgradeBtn").hidden = user.plan === "plus";
+  $("upgradeBtn").hidden = user.plan === "plus" && !user.planExpiresAt;
   $("upgradeBtn").textContent = user.plan === "basic" ? "Upgrade to Plus" : "Upgrade";
 }
 

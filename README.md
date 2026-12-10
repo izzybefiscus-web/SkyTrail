@@ -15,7 +15,7 @@ time to hunt, and a weekly AI scouting report. 100% online: nothing to install, 
 | `api/*.js` | Vercel serverless functions (sign up, log in, AI analysis, report, Stripe checkout) |
 | `lib/db.js` | Neon Postgres connection; creates the tables and the demo account automatically |
 | `lib/ai.js` | Calls Claude (Anthropic API) to analyze photos and write reports |
-| `lib/stripe.js` | Stripe Checkout |
+| `lib/stripe.js` | Stripe Checkout: Basic $9.99/mo, Plus $19.99/mo, and a one-time $1 7-Day Trail Pass |
 
 ## Environment variables (set in Vercel, never in the code)
 
