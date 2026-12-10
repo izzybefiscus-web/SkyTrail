@@ -79,3 +79,4 @@
   .modal-pricing { grid-template-columns: 1fr; }
   .who { display: none; }
 }
+.pass-row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; background: #fff6e5; border: 1px solid #f2d9a6; border-radius: 12px; padding: 0.9rem 1.1rem; margin-top: 1.1rem; }
