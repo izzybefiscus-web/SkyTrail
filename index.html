@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SkyTrail | Satellite Trail Cameras</title>
-  <meta name="description" content="SkyTrail trail cameras send photos over satellite from anywhere, then turn them into wildlife analytics: species, activity times and trends." />
+  <title>SkyTrail | AI Trail Camera Analytics</title>
+  <meta name="description" content="Upload photos from any trail camera. SkyTrail's AI identifies every animal and shows when they move, so you know exactly when to hunt." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -14,7 +14,7 @@
 
   <header class="nav">
     <div class="container nav-inner">
-      <a href="#" class="logo">
+      <a href="/" class="logo">
         <span class="logo-mark" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="3.2" fill="currentColor"/><path d="M4 12a8 8 0 0 1 8-8M20 12a8 8 0 0 1-8 8" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
         </span>
@@ -23,8 +23,12 @@
       <nav class="nav-links">
         <a href="#how">How it works</a>
         <a href="#features">Features</a>
-        <a href="#about">About</a>
+        <a href="#pricing">Pricing</a>
       </nav>
+      <div class="nav-auth" id="navAuth">
+        <a href="/login.html" class="nav-login">Log in</a>
+        <a href="/signup.html" class="btn btn-primary btn-sm">Start free</a>
+      </div>
     </div>
   </header>
 
@@ -33,33 +37,33 @@
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow">Satellite-connected trail cameras</p>
-          <h1>See your land from anywhere. <span>No cell signal required.</span></h1>
+          <p class="eyebrow">AI analytics for the trail camera you already own</p>
+          <h1>Stop scrolling through thousands of photos. <span>Know when to hunt.</span></h1>
           <p class="lede">
-            SkyTrail cameras send every photo straight to the cloud over satellite, so they work
-            deep in the backcountry where cellular and Wi-Fi cameras go dark. Then our analytics
-            tell you <strong>what</strong> walked by, <strong>when</strong>, and <strong>how often</strong>.
+            Upload photos from <strong>any trail camera</strong>, SD card or cellular. SkyTrail's AI identifies
+            every animal, counts them, reads the time stamp, and builds a dashboard that shows
+            <strong>what</strong> is moving on your land, <strong>where</strong>, and <strong>when</strong>.
           </p>
           <div class="hero-actions">
-            <a href="#features" class="btn btn-primary">Explore features</a>
-            <a href="#how" class="btn btn-ghost">How it works</a>
+            <a href="/signup.html" class="btn btn-primary">Start free: 10 photos</a>
+            <a href="/login.html" class="btn btn-ghost">Log in</a>
           </div>
-          <p class="byline">A project by <strong class="creator-name">Isabella Fiscus</strong></p>
+          <p class="byline">100% online. Nothing to install, no new hardware. A project by <strong class="creator-name">Isabella Fiscus</strong></p>
         </div>
 
         <!-- Mock dashboard -->
         <div class="mock" aria-label="Example SkyTrail dashboard">
           <div class="mock-bar">
             <span></span><span></span><span></span>
-            <p>Dashboard · North Ridge</p>
+            <p>skytrail.app · My dashboard</p>
           </div>
           <div class="mock-body">
             <div class="mock-photo">
               <div class="photo-tag">🦌 White-tailed deer · 96%</div>
-              <div class="photo-meta">CAM 03 · 5:42 AM · 28°F</div>
+              <div class="photo-meta">Food Plot · 5:42 AM · 28°F · Buck, 8 pts</div>
             </div>
             <div class="mock-stats">
-              <div class="stat"><p class="stat-num">1,284</p><p class="stat-label">photos this month</p></div>
+              <div class="stat"><p class="stat-num">1,284</p><p class="stat-label">photos analyzed</p></div>
               <div class="stat"><p class="stat-num">7</p><p class="stat-label">species detected</p></div>
             </div>
             <div class="mock-chart">
@@ -79,12 +83,11 @@
     <!-- PROBLEM -->
     <section class="problem">
       <div class="container narrow">
-        <h2>Cellular trail cams stop where the good hunting starts.</h2>
+        <h2>Trail cameras take the photos. Nobody has time to read them.</h2>
         <p>
-          The most remote ground has the best wildlife and the worst coverage. Cellular cameras miss
-          uploads or never connect, and SD-card cameras mean long hikes just to find out nothing
-          walked by. SkyTrail links each camera to a low-earth-orbit satellite network, so photos
-          arrive from places no cell tower reaches.
+          A single camera can take hundreds of pictures a week: wind-blown branches, raccoons at 2 AM,
+          and somewhere in there, the buck you are after. Most hunters skim, miss patterns, and guess
+          when to sit. SkyTrail does the sorting for you and turns a pile of photos into a plan.
         </p>
       </div>
     </section>
@@ -93,22 +96,22 @@
     <section id="how" class="section">
       <div class="container">
         <p class="eyebrow center">How it works</p>
-        <h2 class="center">From the woods to your screen in three steps</h2>
+        <h2 class="center">From the SD card to a hunting plan in three steps</h2>
         <div class="steps">
           <article class="step">
             <span class="step-num">1</span>
-            <h3>Mount the camera</h3>
-            <p>Strap a SkyTrail camera to a tree. No SIM card, no Wi-Fi, no carrier plan. It finds the sky on its own.</p>
+            <h3>Upload your photos</h3>
+            <p>Drag in photos from any brand of trail camera, or save them from your cellular camera's app. Works in any web browser.</p>
           </article>
           <article class="step">
             <span class="step-num">2</span>
-            <h3>Photos go up by satellite</h3>
-            <p>Motion triggers a photo, which is compressed and sent through the satellite network to SkyTrail's cloud.</p>
+            <h3>AI identifies every animal</h3>
+            <p>Each photo is tagged with species, count, buck or doe, behavior and time, day or night. Empty frames are flagged so you can skip them.</p>
           </article>
           <article class="step">
             <span class="step-num">3</span>
-            <h3>Analytics do the sorting</h3>
-            <p>Every image is tagged by species, time, temperature and moon phase, then added to your dashboard.</p>
+            <h3>See the pattern</h3>
+            <p>Your dashboard charts activity by hour, camera and moon phase, and tells you the best window to be in the stand.</p>
           </article>
         </div>
       </div>
@@ -121,34 +124,34 @@
         <h2 class="center">More than photos: answers</h2>
         <div class="features">
           <article class="feature">
-            <div class="icon">🛰️</div>
-            <h3>Satellite uploads</h3>
-            <p>Works anywhere with a view of the sky, from mountain ridges to swamp bottoms.</p>
-          </article>
-          <article class="feature">
             <div class="icon">🦌</div>
-            <h3>Species recognition</h3>
-            <p>Automatic identification of deer, turkey, elk, bear, hogs, predators and more. Skip the empty frames.</p>
+            <h3>AI species ID</h3>
+            <p>Deer, turkey, elk, bear, hogs, coyotes, people and more, even in grainy night infrared shots.</p>
           </article>
           <article class="feature">
             <div class="icon">🕒</div>
-            <h3>Activity patterns</h3>
-            <p>See when animals move by hour, day and season so you know the best time to be in the stand.</p>
+            <h3>Activity by the hour</h3>
+            <p>See exactly when each species moves past each camera, so you stop guessing and start timing.</p>
           </article>
           <article class="feature">
-            <div class="icon">🗺️</div>
-            <h3>Multi-camera map</h3>
-            <p>Compare traffic across every camera on your property and spot travel corridors.</p>
+            <div class="icon">🎯</div>
+            <h3>Best time to hunt</h3>
+            <p>SkyTrail finds the two-hour window with the most activity for every species on your property.</p>
+          </article>
+          <article class="feature">
+            <div class="icon">📝</div>
+            <h3>Weekly AI scouting report</h3>
+            <p>A plain-English summary of what changed, which camera is hot, and what to do next. (Plus plan)</p>
           </article>
           <article class="feature">
             <div class="icon">🧩</div>
             <h3>A dashboard that fits you</h3>
-            <p>Hunter, researcher or landowner: pick the widgets, species and charts you care about and hide the rest.</p>
+            <p>Hunter, researcher or landowner: show the widgets you care about, hide the rest, and put them in your order.</p>
           </article>
           <article class="feature">
-            <div class="icon">🔔</div>
-            <h3>Smart alerts</h3>
-            <p>Get notified only when it matters, like a mature buck in daylight or a trespasser on camera.</p>
+            <div class="icon">🌙</div>
+            <h3>Moon phase insights</h3>
+            <p>Every sighting is tagged with the moon phase so you can see if your deer move more on a full moon.</p>
           </article>
         </div>
       </div>
@@ -157,12 +160,57 @@
     <!-- WHO IT'S FOR -->
     <section class="section">
       <div class="container">
-        <h2 class="center">Built for people who spend time off the grid</h2>
+        <h2 class="center">Built for people who run trail cameras</h2>
         <div class="audience">
-          <div><h3>Hunters</h3><p>Pattern game before the season without disturbing the area.</p></div>
-          <div><h3>Wildlife researchers</h3><p>Collect species and activity data from remote study sites.</p></div>
-          <div><h3>Landowners &amp; ranchers</h3><p>Keep an eye on gates, livestock and property lines from home.</p></div>
+          <div><h3>Hunters</h3><p>Pattern deer, turkey and hogs before the season, and know which stand to sit tomorrow morning.</p></div>
+          <div><h3>Wildlife researchers &amp; students</h3><p>Turn camera-trap photos into species counts and activity data without hand-tagging every image.</p></div>
+          <div><h3>Landowners &amp; ranchers</h3><p>Know what is on your property, from predators near livestock to people where they should not be.</p></div>
         </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing" class="section alt">
+      <div class="container">
+        <p class="eyebrow center">Pricing</p>
+        <h2 class="center">Less than a box of shells a month</h2>
+        <div class="pricing">
+          <article class="price-card">
+            <h3>Free trial</h3>
+            <p class="price">$0</p>
+            <ul>
+              <li>10 photos analyzed by AI</li>
+              <li>1 camera</li>
+              <li>Activity charts &amp; custom dashboard</li>
+            </ul>
+            <a href="/signup.html" class="btn btn-ghost">Start free</a>
+          </article>
+          <article class="price-card">
+            <h3>Basic</h3>
+            <p class="price">$9.99<span>/month</span></p>
+            <ul>
+              <li>Unlimited photo analysis</li>
+              <li>Up to 4 cameras</li>
+              <li>AI species ID, counts &amp; behavior</li>
+              <li>Activity charts &amp; custom dashboard</li>
+            </ul>
+            <a href="/signup.html?plan=basic" class="btn btn-primary">Choose Basic</a>
+          </article>
+          <article class="price-card featured">
+            <p class="badge">Most popular</p>
+            <h3>Plus</h3>
+            <p class="price">$19.99<span>/month</span></p>
+            <ul>
+              <li>Everything in Basic</li>
+              <li>Unlimited cameras</li>
+              <li>Weekly AI scouting report</li>
+              <li>Best-time-to-hunt forecast</li>
+              <li>Moon phase analytics</li>
+            </ul>
+            <a href="/signup.html?plan=plus" class="btn btn-primary">Choose Plus</a>
+          </article>
+        </div>
+        <p class="center muted small">Cancel anytime. Payments are processed securely by Stripe.</p>
       </div>
     </section>
 
@@ -172,9 +220,8 @@
         <p class="eyebrow center">About the project</p>
         <h2>Created by <span class="creator-name">Isabella Fiscus</span></h2>
         <p>
-          SkyTrail is a fully online software-as-a-service concept: satellite-connected trail cameras
-          paired with a cloud platform that analyzes every image and lets each user customize
-          their own dashboard.
+          SkyTrail is a fully online software service. There is nothing to install and no hardware to buy:
+          it works with the trail cameras hunters already own and turns their photos into answers with AI.
         </p>
       </div>
     </section>
@@ -182,10 +229,17 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      <p><strong>SkyTrail</strong> · Satellite trail cameras &amp; wildlife analytics</p>
+      <p><strong>SkyTrail</strong> · AI trail camera analytics</p>
       <p>&copy; 2026 <span class="creator-name">Isabella Fiscus</span></p>
     </div>
   </footer>
 
+  <script>
+    // If already logged in, swap the nav buttons for "Open dashboard".
+    fetch("/api/me").then(r => r.ok ? r.json() : null).then(d => {
+      if (d && d.user) document.getElementById("navAuth").innerHTML =
+        '<a href="/app.html" class="btn btn-primary btn-sm">Open dashboard</a>';
+    }).catch(() => {});
+  </script>
 </body>
 </html>

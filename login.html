@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Log in | SkyTrail</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body class="auth-page">
+  <main class="auth-card">
+    <a href="/" class="logo"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="3.2" fill="currentColor"/><path d="M4 12a8 8 0 0 1 8-8M20 12a8 8 0 0 1-8 8" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span>SkyTrail</a>
+    <h1>Welcome back</h1>
+    <p class="sub">Log in to see what's moving on your cameras.</p>
+    <div class="form-error" id="error" hidden></div>
+    <form id="form" novalidate>
+      <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required /></div>
+      <div class="field"><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required /></div>
+      <button class="btn btn-primary" type="submit">Log in</button>
+    </form>
+    <p class="auth-switch">New to SkyTrail? <a href="/signup.html">Create an account</a></p>
+    <p class="form-note"><strong>Grader / demo access:</strong> demo@demo.com · password123!
+      <a href="#" id="fillDemo" style="color:var(--forest);font-weight:600">Fill in</a></p>
+  </main>
+  <script src="/auth.js"></script>
+  <script>
+    document.getElementById("fillDemo").onclick = (e) => {
+      e.preventDefault();
+      document.getElementById("email").value = "demo@demo.com";
+      document.getElementById("password").value = "password123!";
+    };
+    authForm("/api/login");
+  </script>
+</body>
+</html>
