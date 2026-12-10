@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard | SkyTrail</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="/app.css" />
+</head>
+<body class="app">
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="/" class="logo">
+        <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="3.2" fill="currentColor"/><path d="M4 12a8 8 0 0 1 8-8M20 12a8 8 0 0 1-8 8" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span>
+        SkyTrail
+      </a>
+      <div class="nav-auth">
+        <span class="plan-pill" id="planPill">…</span>
+        <button class="btn btn-primary btn-sm" id="upgradeBtn" hidden>Upgrade</button>
+        <span class="who" id="who"></span>
+        <a href="/api/logout" class="nav-login">Log out</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container app-main">
+    <div class="banner" id="banner" hidden></div>
+
+    <section class="upload card" id="upload">
+      <div class="upload-head">
+        <div>
+          <h2>Add trail camera photos</h2>
+          <p class="muted small">Pick photos from your SD card or save them from your camera's app. The AI identifies each animal in a few seconds.</p>
+        </div>
+        <div class="field cam-field">
+          <label for="camera">Camera</label>
+          <input id="camera" list="cameraList" placeholder="e.g. Food Plot" value="Camera 1" />
+          <datalist id="cameraList"></datalist>
+        </div>
+      </div>
+      <label class="drop" id="drop">
+        <input type="file" id="files" accept="image/jpeg,image/png,image/webp" multiple hidden />
+        <span class="drop-icon">📷</span>
+        <strong>Drop photos here or click to choose</strong>
+        <span class="muted small">JPG, PNG or WebP · up to 20 at a time</span>
+      </label>
+      <div class="results" id="results"></div>
+    </section>
+
+    <div class="dash-head">
+      <h2>Your dashboard</h2>
+      <button class="btn btn-ghost btn-sm" id="customizeBtn">⚙︎ Customize dashboard</button>
+    </div>
+    <div class="customize card" id="customize" hidden>
+      <p class="small muted">Show, hide and reorder the widgets. Your layout is saved to your account.</p>
+      <ul id="widgetList"></ul>
+      <button class="btn btn-primary btn-sm" id="customizeDone">Done</button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </main>
+
+  <div class="modal" id="upgradeModal" hidden>
+    <div class="modal-card">
+      <button class="modal-x" id="closeModal" aria-label="Close">×</button>
+      <h2>Upgrade SkyTrail</h2>
+      <p class="muted">Secure checkout by Stripe. Cancel anytime.</p>
+      <div class="pass-row">
+        <div><strong>7-Day Trail Pass: $1</strong><br><span class="small muted">One-time payment. Every Plus feature for 7 days, no subscription.</span></div>
+        <button class="btn btn-ghost btn-sm" data-plan="pass">Try for $1</button>
+      </div>
+      <div class="pricing modal-pricing">
+        <article class="price-card">
+          <h3>Basic</h3>
+          <p class="price">$9.99<span>/month</span></p>
+          <ul><li>Unlimited photo analysis</li><li>Up to 4 cameras</li><li>Charts &amp; custom dashboard</li></ul>
+          <button class="btn btn-ghost" data-plan="basic">Choose Basic</button>
+        </article>
+        <article class="price-card featured">
+          <p class="badge">Most popular</p>
+          <h3>Plus</h3>
+          <p class="price">$19.99<span>/month</span></p>
+          <ul><li>Unlimited cameras</li><li>Weekly AI scouting report</li><li>Best-time-to-hunt forecast</li><li>Moon phase analytics</li></ul>
+          <button class="btn btn-primary" data-plan="plus">Choose Plus</button>
+        </article>
+      </div>
+      <p class="small muted">Payments are processed securely by Stripe.</p>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

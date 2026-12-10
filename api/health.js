@@ -1,13 +1,18 @@
-// GET /api/health -> checks that the app can reach the Neon database.
-// Runs on Vercel's servers; the connection string never reaches the browser.
-const { pool } = require("../lib/db");
+import { query } from "../lib/db.js";
 
-module.exports = async function handler(req, res) {
+// Quick check that the deployment is wired up. Shows which settings are present (never their values).
+export default async function handler(req, res) {
+  const env = {
+    database: Boolean(process.env.DATABASE_URL || process.env.POSTGRES_URL),
+    anthropic: Boolean(process.env.ANTHROPIC_API_KEY),
+    stripe: Boolean(process.env.STRIPE_SECRET_KEY),
+  };
+  let db = "not connected";
   try {
-    const { rows } = await pool.query("select now() as time");
-    res.status(200).json({ ok: true, database: "connected", time: rows[0].time });
-  } catch (err) {
-    console.error("Database health check failed:", err.message);
-    res.status(500).json({ ok: false, database: "unreachable" });
+    const { rows } = await query("SELECT COUNT(*)::int AS users FROM users");
+    db = `ok (${rows[0].users} users)`;
+  } catch (e) {
+    db = "error: " + (env.database ? "could not connect" : "DATABASE_URL missing");
   }
-};
+  res.json({ ok: env.database && env.anthropic && env.stripe && db.startsWith("ok"), env, db });
+}
