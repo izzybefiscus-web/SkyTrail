@@ -55,11 +55,15 @@ async function init() {
   else if (co === "pending") banner("We could not confirm the payment yet. Refresh in a minute.", "warn");
   else if (co === "error") banner("Something went wrong with checkout.", "err");
   else if (user.planExpiresAt) banner(`Your Trail Pass gives you every Plus feature until <strong>${new Date(user.planExpiresAt).toLocaleDateString([], { month: "long", day: "numeric" })}</strong>.`);
-  else if (user.plan === "free") banner(`You're on the free trial: ${user.usage.photos} of ${user.photoLimit} photos used. <a href="#" onclick="openUpgrade();return false" style="font-weight:700;text-decoration:underline">Upgrade</a> for unlimited analysis.`, "warn");
+  else if (user.plan === "free") trialBanner();
   if (params.get("upgrade") && user.plan === "free") openUpgrade();
   if (co || params.get("upgrade")) history.replaceState(null, "", "/app.html");
 
   await loadData();
+}
+
+function trialBanner() {
+  banner(`You're on the free trial: ${user.usage.photos} of ${user.photoLimit} photos used. <a href="#" onclick="openUpgrade();return false" style="font-weight:700;text-decoration:underline">Upgrade</a> for unlimited analysis.`, "warn");
 }
 
 function renderHeader() {
@@ -298,7 +302,11 @@ async function handleFiles(fileList) {
     }
   }
   const me = await api("/api/me").catch(() => null);
-  if (me && me.user) { user = me.user; renderHeader(); }
+  if (me && me.user) {
+    user = me.user;
+    renderHeader();
+    if (user.plan === "free") trialBanner(); // keep the "X of 10 photos used" count current
+  }
   loadData();
 }
 
