@@ -13,7 +13,7 @@ export default handle(async (req, res) => {
     return res.json({ ok: true });
   }
   const { rows } = await query(
-    `SELECT id, camera, taken_at, species, animal_count, confidence, details, thumbnail, is_sample
+    `SELECT id, camera, taken_at, species, animal_count, confidence, details, thumbnail, is_sample, created_at
      FROM sightings WHERE user_id = $1 ORDER BY taken_at DESC LIMIT 1000`,
     [user.id]
   );

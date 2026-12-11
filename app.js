@@ -8,6 +8,21 @@ let user = null;
 let data = { sightings: [], stats: null };
 let report = null;
 let hourFilter = "all";
+let showAllPhotos = false;
+
+async function deletePhoto(id, btn) {
+  if (!confirm("Delete this photo? This can't be undone.")) return false;
+  if (btn) btn.disabled = true;
+  try {
+    await api("/api/sightings?id=" + encodeURIComponent(id), { method: "DELETE" });
+    await loadData();
+    return true;
+  } catch (err) {
+    if (btn) btn.disabled = false;
+    alert("Could not delete the photo: " + err.message);
+    return false;
+  }
+}
 
 const WIDGETS = [
   { id: "kpis", title: "At a glance", wide: true },
@@ -152,9 +167,9 @@ const RENDER = {
       b.innerHTML = '<p class="empty">No people or vehicles caught on camera. They are kept out of your species and hunting stats.</p>';
       return;
     }
-    b.innerHTML = `<p class="small" style="margin-bottom:.7rem"><strong>${p.photos}</strong> photo${p.photos === 1 ? "" : "s"} of people or vehicles, most around <strong>${hourLabel(p.peakHour)}</strong>. Watch for hunting pressure or trespassing.</p>`
+    b.innerHTML = `<p class="small" style="margin-bottom:.7rem"><strong>${p.photos}</strong> photo${p.photos === 1 ? "" : "s"} of people or vehicles. Watch for hunting pressure or trespassing.</p>`
       + hbars(p.byCamera)
-      + '<p class="small muted" style="margin-top:.6rem">People and vehicles are never counted as game or shown in Best time to hunt.</p>';
+      + '<p class="small muted" style="margin-top:.6rem">For privacy, SkyTrail never tracks or predicts when people show up, and never counts them as game.</p>';
   },
   moon(b) {
     const order = ["New moon", "Waxing crescent", "First quarter", "Waxing gibbous", "Full moon", "Waning gibbous", "Last quarter", "Waning crescent"];
@@ -183,19 +198,21 @@ const RENDER = {
     };
   },
   recent(b) {
-    const list = data.sightings.slice(0, 24);
+    // Newest uploads first, so a photo uploaded by mistake is easy to find and delete
+    // (sorting by when the photo was taken could bury it if the camera date is old).
+    const all = [...data.sightings].sort((a, c) => new Date(c.created_at || c.taken_at) - new Date(a.created_at || a.taken_at));
+    const list = showAllPhotos ? all : all.slice(0, 24);
     if (!list.length) { b.innerHTML = noData; return; }
-    b.innerHTML = `<div class="gallery">${list.map((x) => `<div class="shot" title="${esc(x.details?.notes || "")}">
+    b.innerHTML = `<p class="small muted" style="margin-bottom:.6rem">Uploaded the wrong photo? Tap <strong>Delete</strong> on it.</p><div class="gallery">${list.map((x) => `<div class="shot" title="${esc(x.details?.notes || "")}">
         ${x.thumbnail ? `<img src="${x.thumbnail}" alt="${esc(x.species)}">` : `<div class="noimg">${emoji(x.species)}</div>`}
-        ${x.is_sample ? "" : `<button class="del" data-id="${x.id}" title="Delete">×</button>`}
+        ${x.is_sample ? "" : `<button class="del" data-id="${x.id}" aria-label="Delete this photo">🗑 Delete</button>`}
         <div class="meta"><b>${esc(x.species)}${x.animal_count > 1 ? ` ×${x.animal_count}` : ""}${x.is_sample ? '<span class="tag">Sample</span>' : ""}</b>
         ${esc(x.camera)} · ${new Date(x.taken_at).toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}
-        ${x.details?.sex_age && x.details.sex_age !== "Unknown" ? `<br>${esc(x.details.sex_age)}` : ""}</div></div>`).join("")}</div>`;
-    b.querySelectorAll(".del").forEach((btn) => (btn.onclick = async () => {
-      if (!confirm("Delete this photo?")) return;
-      await api("/api/sightings?id=" + btn.dataset.id, { method: "DELETE" });
-      loadData();
-    }));
+        ${x.details?.sex_age && x.details.sex_age !== "Unknown" ? `<br>${esc(x.details.sex_age)}` : ""}</div></div>`).join("")}</div>`
+      + (all.length > 24 ? `<button class="btn btn-sm" id="allPhotos" style="margin-top:.8rem">${showAllPhotos ? "Show fewer" : `Show all ${all.length} photos`}</button>` : "");
+    const more = b.querySelector("#allPhotos");
+    if (more) more.onclick = () => { showAllPhotos = !showAllPhotos; renderGrid(); };
+    b.querySelectorAll(".del").forEach((btn) => (btn.onclick = () => deletePhoto(btn.dataset.id, btn)));
   },
 };
 
@@ -307,7 +324,10 @@ async function handleFiles(fileList) {
       const d = x.details || {};
       row.querySelector("div").innerHTML = `<h4>${emoji(x.species)} ${esc(x.species)}${x.animal_count > 1 ? ` ×${x.animal_count}` : ""} <span class="tag">${esc(x.confidence)} confidence</span></h4>
         <p>${esc(d.sex_age && d.sex_age !== "Unknown" ? d.sex_age + " · " : "")}${esc(d.behavior || "")} · ${esc(x.camera)} · ${new Date(x.taken_at).toLocaleString()}${d.temperature ? " · " + esc(d.temperature) : ""} · ${esc(d.moon || "")}</p>
-        <p>${esc(d.notes || "")}</p>${d.hunter_tip ? `<p class="tip">💡 ${esc(d.hunter_tip)}</p>` : ""}`;
+        <p>${esc(d.notes || "")}</p>${d.hunter_tip ? `<p class="tip">💡 ${esc(d.hunter_tip)}</p>` : ""}
+        <button class="btn btn-sm undo-upload" style="margin-top:.5rem">🗑 Wrong photo? Delete it</button>`;
+      const undo = row.querySelector(".undo-upload");
+      undo.onclick = async () => { if (await deletePhoto(x.id, undo)) row.remove(); };
     } catch (err) {
       row.classList.add("err");
       row.querySelector("div").innerHTML = `<h4>Could not analyze ${esc(file.name)}</h4><p>${esc(err.message)}</p>`;
