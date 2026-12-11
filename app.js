@@ -15,6 +15,7 @@ const WIDGETS = [
   { id: "species", title: "Species seen" },
   { id: "best", title: "Best time to hunt", plus: true },
   { id: "cameras", title: "Cameras" },
+  { id: "people", title: "People & vehicles" },
   { id: "moon", title: "Moon phase", plus: true },
   { id: "report", title: "AI scouting report", plus: true, wide: true },
   { id: "recent", title: "Recent photos", wide: true },
@@ -145,6 +146,16 @@ const RENDER = {
     b.innerHTML = bt.length ? `<div class="best">${bt.map((x) => `<div><span>${esc(x.species)}</span><b>${hourLabel(x.startHour)} – ${hourLabel((x.startHour + 2) % 24)}</b></div>`).join("")}</div>
       <p class="small muted" style="margin-top:.6rem">The 2-hour window with the most sightings for each species.</p>` : noData;
   },
+  people(b) {
+    const p = s().people;
+    if (!p || !p.photos) {
+      b.innerHTML = '<p class="empty">No people or vehicles caught on camera. They are kept out of your species and hunting stats.</p>';
+      return;
+    }
+    b.innerHTML = `<p class="small" style="margin-bottom:.7rem"><strong>${p.photos}</strong> photo${p.photos === 1 ? "" : "s"} of people or vehicles, most around <strong>${hourLabel(p.peakHour)}</strong>. Watch for hunting pressure or trespassing.</p>`
+      + hbars(p.byCamera)
+      + '<p class="small muted" style="margin-top:.6rem">People and vehicles are never counted as game or shown in Best time to hunt.</p>';
+  },
   moon(b) {
     const order = ["New moon", "Waxing crescent", "First quarter", "Waxing gibbous", "Full moon", "Waning gibbous", "Last quarter", "Waning crescent"];
     const m = s().byMoon;
@@ -203,6 +214,8 @@ function emoji(sp) {
   if (s.includes("raccoon")) return "🦝";
   if (s.includes("coyote") || s.includes("fox") || s.includes("wolf")) return "🐺";
   if (s.includes("bear")) return "🐻";
+  if (/\b(human|person|people|man|woman|hunter|hiker|trespasser)\b/.test(s)) return "🧍";
+  if (/\b(vehicle|truck|car|atv|utv|tractor)\b/.test(s)) return "🚙";
   if (s.includes("hog") || s.includes("pig") || s.includes("boar")) return "🐗";
   return "📷";
 }
