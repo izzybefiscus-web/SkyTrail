@@ -58,7 +58,7 @@
 .shot img, .shot .noimg { width: 100%; height: 100px; object-fit: cover; display: grid; place-items: center; background: #dfe6dc; color: var(--muted); font-size: 1.6rem; }
 .shot div.meta { padding: 0.45rem 0.6rem; }
 .shot b { display: block; font-size: 0.85rem; }
-.shot .del { position: absolute; top: 6px; right: 6px; border: 0; background: rgba(255,255,255,.9); border-radius: 6px; cursor: pointer; padding: 0 6px; }
+.shot .del { position: absolute; top: 6px; right: 6px; border: 0; background: rgba(255,255,255,.92); border-radius: 6px; cursor: pointer; padding: 4px 8px; font-size: 0.75rem; font-weight: 600; min-height: 28px; box-shadow: 0 1px 3px rgba(0,0,0,.2); }
 .tag { font-size: 0.68rem; background: #e7e2d4; color: var(--muted); padding: 0.05rem 0.4rem; border-radius: 4px; margin-left: 4px; font-weight: 600; }
 .report { font-size: 0.95rem; }
 .report h4 { margin: 1rem 0 0.3rem; color: var(--forest); }

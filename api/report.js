@@ -30,7 +30,7 @@ export default handle(async (req, res) => {
     species_totals: s.bySpecies, cameras: s.byCamera, sightings_by_hour_of_day: s.byHour,
     sightings_by_moon_phase: s.byMoon, best_two_hour_windows: s.bestTimes, current_moon: s.currentMoon,
     recent_sightings: recent,
-    people_activity: { photos: s.people.photos, by_camera: s.people.byCamera, by_hour_of_day: s.people.byHour, kinds: s.people.kinds },
+    people_activity: { photos: s.people.photos, by_camera: s.people.byCamera },
   });
   res.json({ report, generatedAt: new Date().toISOString() });
 });
