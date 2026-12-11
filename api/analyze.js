@@ -43,8 +43,10 @@ export default handle(async (req, res) => {
   }
   if (!when || isNaN(when)) when = new Date();
 
-  const species = result.animal_present ? result.species || "Unknown" : "None";
+  const present = result.animal_present || result.subject === "people";
+  const species = present ? result.species || "Unknown" : "None";
   const details = {
+    subject: result.animal_present || result.subject === "people" ? result.subject : "none",
     sex_age: result.sex_age, behavior: result.behavior, other_species: result.other_species,
     temperature: result.overlay_temperature, notes: result.notes, hunter_tip: result.hunter_tip,
     moon: moonPhase(when),
@@ -54,7 +56,7 @@ export default handle(async (req, res) => {
     `INSERT INTO sightings (user_id, camera, taken_at, species, animal_count, confidence, details, thumbnail)
      VALUES ($1,$2,$3,$4,$5,$6,$7,$8)
      RETURNING id, camera, taken_at, species, animal_count, confidence, details, thumbnail, is_sample`,
-    [user.id, cam, when.toISOString(), species, result.animal_present ? Math.max(1, result.count) : 0, result.confidence, JSON.stringify(details), thumb]
+    [user.id, cam, when.toISOString(), species, present ? Math.max(1, result.count) : 0, result.confidence, JSON.stringify(details), thumb]
   );
   res.status(201).json({ sighting: rows[0] });
 });
